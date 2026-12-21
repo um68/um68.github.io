@@ -29,7 +29,8 @@ Brain Teaser Extreme Xmas. My other apps have their own privacy policies, linked
       (Google Analytics for Firebase) so I can fix problems and improve the games. In Europe this
       happens only with your consent.</li>
   <li>Purchases are handled entirely by Apple. I never see your payment details.</li>
-  <li>I don't sell your data, and I don't use it for advertising.</li>
+  <li>I don't sell your data, and I don't use it to show you personalized ads. If I advertise the games
+      themselves, I measure whether those ads lead to installs (see below).</li>
 </ul>
 
 <h2>Who is responsible</h2>
@@ -45,8 +46,9 @@ Deleting the app deletes it.</p>
 <p>The current versions of the games use two services of Google's Firebase platform. Google processes
 this data on my behalf, as a processor, under the
 <a href="https://firebase.google.com/terms/data-processing-terms">Firebase Data Processing and Security Terms</a>.
-It is not used for advertising, not combined with the advertising identifier (IDFA), and not shared with
-Google for its own purposes.</p>
+It is not combined with the advertising identifier (IDFA), not used to personalize ads, and not shared with
+Google for its own purposes. The only exception is described in
+<a href="#campaigns">Measuring my own ad campaigns</a>.</p>
 
 <h3>Firebase Crashlytics (crash reports)</h3>
 <p>When a game crashes, a crash report is sent the next time you open it. It contains the technical details
@@ -81,6 +83,29 @@ It is not used to identify you or to personalize ads.</p>
       in stable, working games (Art. 6(1)(f)).</li>
   <li>More about Firebase and privacy: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</li>
 </ul>
+
+<h2 id="campaigns">Measuring my own ad campaigns</h2>
+<p>I may advertise these games, for example with ads in the App Store (Apple Ads) or with Google Ads.
+To know whether such an ad works, the games measure installs and purchases that follow an ad:</p>
+<ul>
+  <li><strong>Apple Ads:</strong> when usage statistics are on (see above), the game asks Apple once
+      whether it was installed after an ad in the App Store and, if so, from which campaign, ad group and
+      search keyword. Apple answers from a token created on your device, without the advertising identifier
+      and without tracking. The answer (yes or no, and the campaign numbers) is stored with the usage
+      statistics.</li>
+  <li><strong>Google Ads:</strong> only if you allow tracking in Apple's "Allow to track" prompt (and, in the
+      European Economic Area, the United Kingdom and Switzerland, agree to "Measure advertising performance"
+      in the consent form), Google Analytics lets Google Ads count that the game was installed or a purchase
+      was made after one of my ads. Google processes this under its own
+      <a href="https://policies.google.com/privacy">privacy policy</a>. It is not used for personalized ads
+      or to show you ads again.</li>
+  <li><strong>Apple's SKAdNetwork:</strong> the games register with SKAdNetwork, Apple's privacy-preserving
+      system that tells an ad network only an anonymous, delayed count of installs (and a rough value of
+      in-app activity, such as a purchase) after its ads, without any identifier of you or your device.</li>
+</ul>
+<p>Refusing tracking, refusing consent, or changing your choice in <em>Privacy Choices</em> stops the
+Google Ads measurement. Legal basis (GDPR): your consent (Art. 6(1)(a)); for Apple Ads, the same as for
+the usage statistics above.</p>
 
 <h2>Advertising (Google AdMob)</h2>
 <p>Free versions of the games show ads provided by Google AdMob, a service of Google.
