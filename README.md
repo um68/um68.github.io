@@ -1,6 +1,7 @@
 # um68.github.io
 
-Developer website for the apps by Uwe Meier, served by GitHub Pages at https://um68.github.io
+Developer website for the apps by Uwe Meier, served by GitHub Pages at https://apps.meier-clan.net
+(custom domain since 2026-12-21, `CNAME` file; https://um68.github.io/... redirects there).
 
 - `index.html` – developer/support page (App Store "Developer Website" / Marketing URL)
 - `privacy.html` – privacy policy for all apps without a group page of their own
