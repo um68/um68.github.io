@@ -5,12 +5,12 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
 
 - `index.html` – developer/support page (App Store "Developer Website" / Marketing URL)
 - `site.css` – the one stylesheet of all pages (App Store look; privacy policies as an iOS sheet)
-- `img/`, `icons/` – main page art: wood texture, icons of the solitaire and card games (180 px)
+- `img/` – main page art: wood texture
 - `boardgames/` – Board Games & Puzzles: `index.html` (store-style app list, App Store links), `privacy.html`
   (privacy policy for these nine apps; keep the URL, it is in App Store Connect and AdMob),
   `icons/` (180 px app icons), `img/` (banner screens, map texture, app banners)
-- The solitaire and card games have no privacy policy here for now (the old `privacy.html` was removed
-  on 2026-12-22); they get a group page and policy of their own with their next update.
+- `cardgames/` – Solitaire & Card Games, same structure: `index.html`, `privacy.html` (policy for these eleven
+  apps from version 2.0), `icons/`, `img/`. Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
 - `app-ads.txt` – Google AdMob authorized sellers file (must stay at the site root)
 
 To change something: edit the file, update the "Last updated" date in the privacy policy you changed,
