@@ -8,7 +8,8 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
 - `img/` – main page art: wood texture
 - `boardgames/` – Board Games & Puzzles: `index.html` (store-style app list, App Store links), `privacy.html`
   (privacy policy for these nine apps; keep the URL, it is in App Store Connect and AdMob),
-  `icons/` (180 px app icons), `img/` (banner screens, map texture, app banners)
+  `icons/` (180 px app icons), `img/` (map texture, app tiles). The tiles and `hero-1200.jpg` are made by
+  `AppStore/_tools/web.sh` in the ios-boardgames repo; `img/screens/` are real app screens
 - `cardgames/` – Solitaire & Card Games, same structure: `index.html`, `privacy.html` (policy for these eleven
   apps from version 2.0), `icons/`, `img/`. The tiles and `hero-1200.jpg` are made by
   `AppStore/_tools/web.sh` in the ios-cardgames repo; `img/screens/` are real app screens. Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
