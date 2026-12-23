@@ -240,36 +240,6 @@ body.sheet-page::before { /* the dimmed page behind the sheet */
 .group-card .count { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--secondary); margin-bottom: 2px; }
 .mini-icons { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 16px 18px; }
 .mini-icons img { width: 26px; height: 26px; border-radius: var(--icon-radius); box-shadow: 0 0 0 0.5px var(--separator); }
-.felt { /* card table banner for the solitaire games */
-  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 40%, #2f8a4c, #145a2c 70%, #0b3d1d);
-  display: grid; place-items: center;
-}
-.felt .fan { display: flex; }
-.felt .fan { padding-top: 12%; }
-.felt .fan img {
-  width: clamp(44px, 5vw, 60px); height: clamp(44px, 5vw, 60px); border-radius: var(--icon-radius);
-  margin: 0 -13px; box-shadow: 0 8px 20px rgba(0,0,0,0.45); transform-origin: 50% 260%;
-  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
-}
-.felt .fan img:nth-child(1) { transform: rotate(-27deg); }
-.felt .fan img:nth-child(2) { transform: rotate(-18deg); }
-.felt .fan img:nth-child(3) { transform: rotate(-9deg); }
-.felt .fan img:nth-child(4) { transform: rotate(0deg); }
-.felt .fan img:nth-child(5) { transform: rotate(9deg); }
-.felt .fan img:nth-child(6) { transform: rotate(18deg); }
-.felt .fan img:nth-child(7) { transform: rotate(27deg); }
-a.app:hover .felt .fan img:nth-child(1) { transform: rotate(-33deg); }
-a.app:hover .felt .fan img:nth-child(2) { transform: rotate(-22deg); }
-a.app:hover .felt .fan img:nth-child(3) { transform: rotate(-11deg); }
-a.app:hover .felt .fan img:nth-child(4) { transform: translateY(-6px); }
-a.app:hover .felt .fan img:nth-child(5) { transform: rotate(11deg); }
-a.app:hover .felt .fan img:nth-child(6) { transform: rotate(22deg); }
-a.app:hover .felt .fan img:nth-child(7) { transform: rotate(33deg); }
-.felt::after { /* subtle felt texture */
-  content: ""; position: absolute; inset: 0; opacity: 0.18; mix-blend-mode: overlay;
-  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0 1px, transparent 1px 3px);
-}
 
 /* Screen gallery in the Board Games banner: real game screens drifting past, staggered */
 .gallery { position: relative; margin-top: clamp(16px, 2.5vw, 28px); padding: 14px 0 26px; perspective: 1200px; }
