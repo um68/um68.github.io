@@ -26,7 +26,7 @@ their own privacy policies, linked from <a href="../">apps.meier-clan.net</a>.</
 <h2>In short</h2>
 <ul class="group">
   <li><div class="row"><span class="badge blue"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
-    <span class="label">Everything the app loads stays on your device. I don't receive any of it: the app has no server of mine.</span></div></li>
+    <span class="label">Everything the app loads stays on your devices and in your own iCloud. I don't receive any of it: the app has no server of mine.</span></div></li>
   <li><div class="row"><span class="badge purple"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
     <span class="label">The app only reads your numbers. It doesn't change your apps, ads or settings.</span></div></li>
   <li><div class="row"><span class="badge green"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
@@ -66,19 +66,25 @@ including the Limited Use requirements.</p>
 <h2>App Store Connect</h2>
 <div class="card">
 <p>If you enter an App Store Connect API key, the app uses it to read your apps, versions, sales, analytics reports and
-customer reviews (with the public nickname and country of the reviewer) from Apple. The key itself never leaves your
-device; it only signs the requests. If you choose so in the app, it asks Apple to create the analytics reports of your
+customer reviews (with the public nickname and country of the reviewer) from Apple. The key itself is never sent to
+App Store Connect or to me; it only signs the requests. If you choose so in the app, it asks Apple to create the analytics reports of your
 apps. That is the only thing it ever asks a service to create.</p>
 </div>
 </section>
 
 <section id="on-device">
-<h2>Data stored on your device</h2>
+<h2>Data stored on your devices and in iCloud</h2>
 <div class="card">
 <ul>
   <li><strong>Numbers and reviews</strong> are in the app's own storage. If you back up your device, for example with
       iCloud, they are part of that backup.</li>
-  <li><strong>Keys and sign-ins</strong> are in the Keychain of this device only and are not synced to other devices.</li>
+  <li><strong>Keys and sign-ins</strong> are in the Keychain.</li>
+  <li><strong>Sync with iCloud</strong> is on by default and can be switched off in the app's settings. While it is on, the
+      numbers, reviews, app names and groups are also in your private iCloud storage, and keys and sign-ins are in iCloud
+      Keychain, so that all devices with your Apple Account show the same. I can't see any of it. Switched off, that
+      device keeps what it has and keeps new keys and sign-ins to itself.</li>
+  <li><strong>The log</strong> lists what the app did, such as requests to the services, loaded data and errors, for 14 days.
+      It contains IDs of your apps but no keys or sign-ins, stays on the device, and is shared only if you do it yourself.</li>
 </ul>
 </div>
 </section>
@@ -87,7 +93,7 @@ apps. That is the only thing it ever asks a service to create.</p>
 <h2>Who the app connects to</h2>
 <div class="card">
 <p>The app talks directly to Apple and Google, and gets exchange rates from the European Central Bank and star ratings
-from Apple's public store lookup. As with every internet connection, they see your IP address. They process it under
+from Apple's public store lookup. For syncing it uses Apple's iCloud. As with every internet connection, they see your IP address. They process it under
 their own policies:
 <a href="https://www.apple.com/legal/privacy/">Apple</a>,
 <a href="https://policies.google.com/privacy">Google</a>,
@@ -100,9 +106,10 @@ their own policies:
 <div class="card">
 <ul>
   <li><strong>One service:</strong> sign out in the app's settings, and choose whether to delete its numbers too.</li>
-  <li><strong>All numbers:</strong> <em>Delete All Data</em> in the app's settings.</li>
-  <li><strong>The whole app:</strong> sign out of all services first. Deleting the app removes the numbers, but iOS can
-      keep Keychain entries.</li>
+  <li><strong>Everything:</strong> <em>Reset Data</em>, or <em>Reset Data and Sign-Ins</em>, in the app's settings. With sync
+      on, this also deletes it in iCloud and on your other devices. The log has its own <em>Clear Log</em>.</li>
+  <li><strong>The whole app:</strong> use <em>Reset Data and Sign-Ins</em> first. Deleting the app removes the numbers on that
+      device, but not those in iCloud, and iOS can keep Keychain entries.</li>
   <li><strong>Google's permission:</strong> take it back at any time at
       <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
   <li><strong>Apple's key:</strong> revoke it in App Store Connect.</li>
