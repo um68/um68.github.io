@@ -1,4 +1,4 @@
-/* Board Games & Puzzles: store-style app page and sheet-style privacy policy */
+/* All pages: store-style app page and sheet-style privacy policy */
 :root {
   color-scheme: light dark;
   --bg: #f5f5f7;
@@ -51,6 +51,11 @@ img { display: block; max-width: 100%; }
     radial-gradient(ellipse at 50% 0%, rgba(40, 24, 12, 0.35), rgba(30, 18, 8, 0.78) 75%),
     #5a4128 url(boardgames/img/map.jpg) center / 520px repeat;
   box-shadow: var(--shadow);
+}
+.hero.wood { /* the puzzles: a dark wooden table */
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(30, 18, 8, 0.25), rgba(20, 12, 6, 0.7) 75%),
+    #2a1c12 url(img/wood.jpg) center / cover;
 }
 @media (min-width: 1121px) { .hero { margin-left: auto; margin-right: auto; } }
 @media (max-width: 1120px) { .hero { margin-left: 20px; margin-right: 20px; } }
@@ -142,6 +147,7 @@ body.sheet-page {
   min-height: 100vh;
   background: #20160f url(boardgames/img/hero-1200.jpg) center top / cover fixed no-repeat;
 }
+body.sheet-page.puzzles { background-image: url(puzzles/img/hero-1200.jpg); }
 body.sheet-page.cards { background-image: url(cardgames/img/hero-1200.jpg); }
 body.sheet-page::before { /* the dimmed page behind the sheet */
   content: ""; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
@@ -241,7 +247,7 @@ body.sheet-page::before { /* the dimmed page behind the sheet */
 .mini-icons { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 16px 18px; }
 .mini-icons img { width: 26px; height: 26px; border-radius: var(--icon-radius); box-shadow: 0 0 0 0.5px var(--separator); }
 
-/* Screen gallery in the Board Games banner: real game screens drifting past, staggered */
+/* Screen gallery in the group banners: real game screens drifting past, staggered */
 .gallery { position: relative; margin-top: clamp(16px, 2.5vw, 28px); padding: 14px 0 26px; perspective: 1200px; }
 .gallery .track { display: flex; gap: 18px; width: max-content; animation: drift 80s linear infinite; transform-style: preserve-3d; }
 .gallery:hover .track { animation-play-state: paused; }
