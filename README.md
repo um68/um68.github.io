@@ -10,8 +10,8 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
   for these four apps; keep the URL, it is in App Store Connect and AdMob), `icons/` (180 px app icons), `img/`
   (map texture, app tiles)
 - `puzzles/` – Puzzles, same structure (own page since 2026-12-24, before that part of `boardgames/`): `privacy.html`
-  is the policy for these five apps. Until their 3.1 is live, their store pages still link to `boardgames/privacy.html`
-  and `boardgames/`: the notice "Looking for a puzzle game?" there is for them (remove it when all five have
+  is the policy for these five apps. Until their 3.1 is live, their store pages still link to `boardgames/privacy.html`:
+  the notice "Looking for a puzzle game?" there is for them (remove it when all five have
   the new URL, BG-145)
 - The two policies have the same text except for the list of games: **change both**
 - The tiles and `hero-1200.jpg` of both are made by `AppStore/_tools/web.sh` in the ios-boardgames repo; `img/screens/`
