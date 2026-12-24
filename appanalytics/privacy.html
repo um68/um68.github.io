@@ -19,7 +19,7 @@
 <p class="updated">App Analytics · Last updated: December 24, 2026</p>
 
 <p class="intro">App Analytics is an app for iPhone, iPad and Mac by Uwe Meier. It shows app developers the numbers of
-their own apps from App Store Connect, Google AdMob, Google Analytics and Firebase Crashlytics. My other apps have
+their own apps from App Store Connect, Google AdMob, Google Analytics, Firebase Crashlytics, Apple Ads and Google Ads. My other apps have
 their own privacy policies, linked from <a href="../">apps.meier-clan.net</a>.</p>
 
 <section id="in-short">
@@ -54,6 +54,8 @@ permission, the app reads:</p>
   <li><strong>Google Analytics</strong> (read-only): your properties and their reports, such as users, sessions and events.</li>
   <li><strong>Firebase</strong> (optional): your projects and apps, and their Crashlytics crash reports. Google offers no
       read-only permission for this, so the permission would allow more; the app uses it only to read.</li>
+  <li><strong>Google Ads</strong> (optional, off unless you switch it on): your ads accounts, campaigns, and their cost, impressions,
+      clicks, installs and purchases. Here too Google offers no read-only permission; the app uses it only to read.</li>
 </ul>
 <p>The app uses this data only to show it to you. It is not passed on to me or anyone else, not sold, not used for
 advertising and not used to train AI models. App Analytics' use of information received from Google APIs adheres to the
@@ -69,6 +71,15 @@ including the Limited Use requirements.</p>
 customer reviews (with the public nickname and country of the reviewer) from Apple. The key itself is never sent to
 App Store Connect or to me; it only signs the requests. If you choose so in the app, it asks Apple to create the analytics reports of your
 apps. That is the only thing it ever asks a service to create.</p>
+</div>
+</section>
+
+<section id="apple-ads">
+<h2>Apple Ads</h2>
+<div class="card">
+<p>If you connect Apple Ads, the app creates a key on your device. You give its public half to Apple; the secret half stays in the
+Keychain and is never sent to Apple or to me. With it the app reads your ads accounts, campaigns and keywords, and their cost,
+impressions, taps and installs.</p>
 </div>
 </section>
 
@@ -92,12 +103,14 @@ apps. That is the only thing it ever asks a service to create.</p>
 <section id="connections">
 <h2>Who the app connects to</h2>
 <div class="card">
-<p>The app talks directly to Apple and Google, and gets exchange rates from the European Central Bank and star ratings
+<p>The app talks directly to Apple and Google, and gets exchange rates from the European Central Bank (for
+currencies it doesn't cover, from Frankfurter, which learns nothing about your numbers) and star ratings
 from Apple's public store lookup. For syncing it uses Apple's iCloud. As with every internet connection, they see your IP address. They process it under
 their own policies:
 <a href="https://www.apple.com/legal/privacy/">Apple</a>,
 <a href="https://policies.google.com/privacy">Google</a>,
-<a href="https://www.ecb.europa.eu/services/data-protection/html/index.en.html">European Central Bank</a>.</p>
+<a href="https://www.ecb.europa.eu/services/data-protection/html/index.en.html">European Central Bank</a>.
+Frankfurter is an open service at <a href="https://frankfurter.dev/">frankfurter.dev</a>.</p>
 </div>
 </section>
 
@@ -112,7 +125,7 @@ their own policies:
       device, but not those in iCloud, and iOS can keep Keychain entries.</li>
   <li><strong>Google's permission:</strong> take it back at any time at
       <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
-  <li><strong>Apple's key:</strong> revoke it in App Store Connect.</li>
+  <li><strong>Apple's keys:</strong> revoke them in App Store Connect and in Apple Ads.</li>
 </ul>
 </div>
 </section>
