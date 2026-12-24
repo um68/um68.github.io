@@ -21,5 +21,8 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
   `AppStore/_tools/web.sh` in the ios-cardgames repo; `img/screens/` are real app screens. Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
 - `app-ads.txt` – Google AdMob authorized sellers file (must stay at the site root)
 
+**Changed `site.css`? Run `./stamp-css.sh`** before committing (new version in the stylesheet link of every page, so
+no browser shows a new page with its saved old stylesheet).
+
 To change something: edit the file, update the "Last updated" date in the privacy policy you changed,
 commit and push to `main`. GitHub Pages publishes it within a minute or two.
