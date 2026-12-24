@@ -19,6 +19,8 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
 - `cardgames/` – Solitaire & Card Games, same structure: `index.html`, `privacy.html` (policy for these eleven
   apps from version 2.0), `icons/`, `img/`. The tiles and `hero-1200.jpg` are made by
   `AppStore/_tools/web.sh` in the ios-cardgames repo; `img/screens/` are real app screens. Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
+- `appanalytics/` – App Analytics (repo ios-appanalytics, not in the App Store): only `privacy.html`, needed for its Google sign-in
+  (keep the URL, it is in the Google Cloud project's consent screen). On purpose not linked from the main page
 - `app-ads.txt` – Google AdMob authorized sellers file (must stay at the site root)
 
 **Changed `site.css`? Run `./stamp-css.sh`** before committing (new version in the stylesheet link of every page, so
