@@ -6,6 +6,9 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
 - `index.html` – developer/support page (App Store "Developer Website" / Marketing URL)
 - `site.css` – the one stylesheet of all pages (App Store look; privacy policies as an iOS sheet)
 - `img/` – main page art: wood texture
+- `demos.html` (all games, linked on the main page) and `<group>/demos.html` – demo videos: games in the side panel, devices as tabs, each game with four videos `<group>/video/<key>-<duo|ipad|pro|mini>.mp4` + `.jpg`; linked in the header of the group's page. Made by
+  `make-demos.py` from its list; the videos (drawn iPhone, iPad, folding iPhone Duo) by `foldvideo.swift` and
+  `foldrec.sh` (`AppStore/_tools` in the ios-boardgames repo).
 - `boardgames/` – Board Games: `index.html` (store-style app list, App Store links), `privacy.html` (privacy policy
   for these four apps; keep the URL, it is in App Store Connect and AdMob), `icons/` (180 px app icons), `img/`
   (map texture, app tiles)

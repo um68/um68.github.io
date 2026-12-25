@@ -3,5 +3,5 @@
 # (site.css?v=...). Without it, browsers show a new page with their saved old stylesheet for up to 10 minutes.
 cd "$(dirname "$0")" || exit 1
 v=$(shasum site.css | cut -c1-8)
-sed -i '' -E "s|site\.css(\?v=[0-9a-f]*)?\"|site.css?v=$v\"|" index.html */*.html
-grep -c "site.css?v=$v\"" index.html */*.html
+sed -i '' -E "s|site\.css(\?v=[0-9a-f]*)?\"|site.css?v=$v\"|" *.html */*.html
+grep -c "site.css?v=$v\"" *.html */*.html
