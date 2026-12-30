@@ -30,10 +30,10 @@ PAGES = {
   ("mypictures", "Picture Scrambler 2", "Your own photo as a puzzle", "Make a puzzle of your own photo. Free in all five puzzle apps.", "Picture Scrambler 2", "PS2"),
  ]),
  "cardgames": ("Solitaire & Card Games", "solitaire-collection", True, [
-  ("klondike", "Klondike", PLAY, "The classic, played to the last card.", "The Solitaire Collection", 1032999047),
-  ("spider", "Spider", PLAY, "Sort a whole suit from king to ace.", "The Spider Solitaire Game", 575253036),
-  ("freecell", "Free Cell", PLAY, "Park cards in the free cells and win.", "The Solitaire Collection", 1032999047),
-  ("yukon", "Yukon", PLAY, "Move whole groups of cards at once.", "The Yukon Solitaire Game", 925365366),
+  ("klondike", "Klondike", PLAY, "The classic, played to the last card.", "Solitaire Collection: 10 Games", 1032999047),
+  ("spider", "Spider", PLAY, "Sort a whole suit from king to ace.", "Spider Solitaire: 1 2 4 Suits", 575253036),
+  ("freecell", "Free Cell", PLAY, "Park cards in the free cells and win.", "Solitaire Collection: 10 Games", 1032999047),
+  ("yukon", "Yukon", PLAY, "Move whole groups of cards at once.", "Yukon Solitaire: Large Cards", 925365366),
  ]),
 }
 # The note in the side panel: the demos are only a selection
@@ -46,8 +46,8 @@ MORE = {
 ICONS = {"Checkers and Draughts": "checkers-and-draughts", "Nine Men's Morris": "nine-mens-morris", "Board Game Collection": "board-game-collection",
          "Yin and Yang": "yin-and-yang", "Mancala & Oware": "mancala", "Viking Chess: Hnefatafl & More": "viking-chess",
          "Dots & Boxes: Hex & More": "dots-and-boxes", "Picture Scrambler": "picture-scrambler", "Picture Scrambler 2": "picture-scrambler-2",
-         "Slide Puzzle: Brain Teaser": "brain-teaser-extreme", "The Solitaire Collection": "solitaire-collection",
-         "The Spider Solitaire Game": "spider-solitaire", "The Yukon Solitaire Game": "yukon-solitaire"}
+         "Slide Puzzle: Brain Teaser": "brain-teaser-extreme", "Solitaire Collection: 10 Games": "solitaire-collection",
+         "Spider Solitaire: 1 2 4 Suits": "spider-solitaire", "Yukon Solitaire: Large Cards": "yukon-solitaire"}
 SCRIPT = """<script>
   /* The side panel chooses the game, the tabs the device. The video plays by itself (without sound), unless the visitor wants less motion. */
   (function () {
