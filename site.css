@@ -378,7 +378,7 @@ body.sheet-page::before { /* the dimmed page behind the sheet */
 .dev.duo .face i { position: absolute; inset: 0; background-size: 200% 100%; } .dev.duo .right i { background-position: 100% 0; } .dev.duo .outer i { background-size: 100% 100%; }
 .dev.duo .left .soft { inset: -8px; filter: blur(7px); -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 96%); mask-image: linear-gradient(to right, #000 35%, transparent 96%); animation: foldblur 11s linear infinite; }
 /* Not all at the same time */
-.dev.duo .fold, .dev.duo .cover, .dev.duo .soft { animation-delay: var(--d, 0s); }
+.dev.duo .fold, .dev.duo .cover, .dev.duo .left .soft { animation-delay: var(--d, 0s); }
 .dev.duo.a0 { --d: -4s; } .dev.duo.a5, .dev.duo.a1 { --d: -8s; } .dev.duo.a3, .dev.duo.a6 { --d: -2s; }
 /* Each at its own angle, slowly moving from one side to the other */
 .dev.a0 { --x1: 8deg; --y1: -26deg; --z1: -3deg; --x2: 5deg; --y2: -8deg; --z2: 1deg; }
@@ -391,6 +391,6 @@ body.sheet-page::before { /* the dimmed page behind the sheet */
 @keyframes hold { from { transform: rotateX(var(--x1)) rotateY(var(--y1)) rotateZ(var(--z1)); } to { transform: rotateX(var(--x2)) rotateY(var(--y2)) rotateZ(var(--z2)); } }
 @keyframes foldcover { 0%, 30% { transform: rotateY(-180deg); } 46%, 62% { transform: rotateY(0deg); } 78%, 100% { transform: rotateY(-180deg); } }
 @keyframes foldmiddle { 0%, 30% { transform: none; } 46%, 62% { transform: translateX(-25%); } 78%, 100% { transform: none; } }
-@keyframes foldblur { 0%, 30% { opacity: 0; } 36%, 72% { opacity: 1; } 81%, 100% { opacity: 0; } }
+@keyframes foldblur { 0%, 30% { opacity: 0; } 36%, 66% { opacity: 1; } 76%, 100% { opacity: 0; } }   /* gone when the phone is flat (owner) */
 .dev:not(.duo):hover .body, .dev:not(.duo):focus-visible .body { filter: brightness(1.1); }
-@media (prefers-reduced-motion: reduce) { .dev .body, .dev.duo .fold, .dev.duo .cover, .dev.duo .soft { animation: none; } .dev.duo .cover { transform: rotateY(-180deg); } .dev.duo .soft { opacity: 0; } .dev .body { transform: rotateX(var(--x2)) rotateY(var(--y2)) rotateZ(var(--z2)); } }
+@media (prefers-reduced-motion: reduce) { .dev .body, .dev.duo .fold, .dev.duo .cover, .dev.duo .left .soft { animation: none; } .dev.duo .cover { transform: rotateY(-180deg); } .dev.duo .left .soft { opacity: 0; } .dev .body { transform: rotateX(var(--x2)) rotateY(var(--y2)) rotateZ(var(--z2)); } }
