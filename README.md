@@ -22,7 +22,8 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
 - `cardgames/` – Solitaire & Card Games, same structure: `index.html`, `privacy.html` (policy for these eleven
   apps from version 2.0), `icons/`, `img/`. The tiles and `hero-1200.jpg` are made by
   `AppStore/_tools/web.sh` in the ios-cardgames repo; `img/screens/` are real app screens, `<device>-<game>.jpg`, for the
-  header, which draws each device around them (`.dev` in `site.css`: iPhone and iPad upright and sideways, iPhone Duo closed and folding).
+  header, which draws each device around them (`.dev` in `site.css`: iPhone and iPad upright and sideways, iPhone Duo closing and opening, for which
+  `duoopen-<game>` and `duoclosed-<game>` show the same position). Whole screens only, a cropped one cuts through the cards.
   Pictures and videos of the card games: one light look each, no dark themes, never several themes in one (owner, 2026-12-30). Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
 - `cardgames/themes.html#<theme>` – the theme picker of the apps to try out; everything in it comes from `img/looks/looks.json` and the
   pictures there (made from the app's own cards, `AppStore/_tools` in the ios-cardgames repo). A new theme: new pictures and an entry there, and a tile in `index.html`
