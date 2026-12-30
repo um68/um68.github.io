@@ -38,6 +38,7 @@ PAGES = {
   ("spider", "Spider", PLAY, "Sort a whole suit from king to ace.", "Spider Solitaire: 1 2 4 Suits", 575253036),
   ("freecell", "Free Cell", PLAY, "Park cards in the free cells and win.", "Solitaire Collection: 10 Games", 1032999047),
   ("yukon", "Yukon", PLAY, "Move whole groups of cards at once.", "Yukon Solitaire: Large Cards", 925365366),
+  ("themes", "Themes", "Dressing up cards and table", "Change the cards, their backs and the table, or put on a whole theme with one tap.", "Solitaire Collection: 10 Games", 1032999047),
  ]),
 }
 # The note in the side panel: the demos are only a selection
