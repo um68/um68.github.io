@@ -41,6 +41,19 @@
 .thumbs.fronts button { background-size: 400% 100%; background-position: 0 0; } .thumbs.tables button { aspect-ratio: 1; }
 .thumbs [aria-pressed="true"] { outline: 3px solid var(--tint); outline-offset: 2px; }
 .count { margin: 18px 0 0; text-align: center; }
+/* The game in progress on an iPad, laid out by the app itself (img/looks/games/game.json); 1 u = one point of its screen */
+.ipad-head { margin: 34px 0 14px; text-align: center; }
+.ipad-head h2 { margin: 0; font-size: 24px; } .ipad-head p { margin: 2px 0 0; color: var(--secondary); }
+.ipad { container-type: inline-size; max-width: 880px; margin: 0 auto; box-sizing: border-box; padding: 1.6%; border-radius: 3.4% / 4.4%; background: #141414; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 22px 44px rgba(0,0,0,.35); }
+.ipad .screen { --u: calc(100cqw / 1376); position: relative; aspect-ratio: 1376 / 1032; overflow: hidden; border-radius: 1.9% / 2.5%; background-size: cover; background-position: center; }
+.ipad .screen > i { position: absolute; box-sizing: border-box; border-radius: calc(7 * var(--u)); background-size: 100% 100%; box-shadow: 0 0 calc(3 * var(--u)) rgba(0,0,0,.35); }
+.ipad .count9 { position: absolute; transform: translate(-50%, -100%); padding: 0 calc(15 * var(--u)); border-radius: 99px; background: rgba(0,0,0,.7); color: #fff; font-size: calc(26 * var(--u)); font-weight: 600; line-height: 1.35; }
+.ipad .panel { position: absolute; inset: 0 auto 0 0; box-sizing: border-box; width: calc(130 * var(--u)); padding: calc(30 * var(--u)) calc(6 * var(--u)) calc(26 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; background: color-mix(in srgb, var(--dark) 50%, transparent); text-align: center; line-height: 1.25; }
+.ipad .stats { padding: calc(12 * var(--u)) 0; border-radius: calc(14 * var(--u)); background: var(--paper); color: var(--ink); font-size: calc(17 * var(--u)); font-weight: 600; }
+.ipad .stats small { display: block; color: var(--accent); font-size: calc(13 * var(--u)); font-weight: 500; } .ipad .stats span { display: block; } .ipad .stats span + span { margin-top: calc(10 * var(--u)); }
+.ipad .name { color: #fff; font: 600 calc(23 * var(--u))/1.2 ui-serif, "New York", Georgia, serif; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.ipad .knobs span { display: flex; align-items: center; justify-content: center; gap: calc(7 * var(--u)); height: calc(44 * var(--u)); margin-top: calc(8 * var(--u)); box-sizing: border-box; border: max(1px, calc(1.5 * var(--u))) solid color-mix(in srgb, var(--paper) 55%, transparent); border-radius: calc(14 * var(--u)); background: var(--button); color: var(--paper); font-size: calc(17 * var(--u)); font-weight: 600; }
+.ipad svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .looks button:focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
 </style>
 </head>
@@ -67,6 +80,14 @@
     <div class="stepper" data-kind="tables" data-title="Table"></div>
   </div>
   <p class="count" aria-live="polite"></p>
+  <div class="ipad-head"><h2>In the game</h2><p>Klondike on an iPad, in the look you have chosen above.</p></div>
+  <div class="ipad"><div class="screen" role="img" aria-label="A game of Klondike on an iPad">
+    <div class="panel" aria-hidden="true">
+      <div class="stats"><span><small>Moves</small>47</span><span><small>Time</small>0:03:12</span><span><small>Score</small>185</span></div>
+      <div class="name">Klondike<br>(1 Card Pull)</div>
+      <div class="knobs"><span><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</span><span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 15a7 7 0 1 1 7 0v3h-7z"/></svg>Hint</span><span><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</span></div>
+    </div>
+  </div></div>
   <p class="footnote">As in the apps: Large and Standard are on every device, Detailed is on iPad and an unfolded iPhone Duo, where the cards are wide enough.
   Classic and Color Blind are free. The other sixteen can be bought in the app and only change the look.</p>
 </main>
@@ -74,7 +95,8 @@
 <script>
 (function () {
   var $ = function (q) { return document.querySelector(q); }, dir = 'img/looks/', kinds = ['fronts', 'backs', 'tables'];
-  fetch(dir + 'looks.json').then(function (r) { return r.json(); }).then(function (data) {
+  Promise.all(['looks.json', 'games/game.json'].map(function (f) { return fetch(dir + f).then(function (r) { return r.json(); }); })).then(function (files) {
+    var data = files[0], game = files[1];
     var themes = data.themes, theme = themes[0], view = 'large', mix = false, at = { fronts: 0, backs: 0, tables: 0 };
     var all = {};
     kinds.forEach(function (k) { all[k] = [].concat.apply([], themes.map(function (t) { return t[k].map(function (x) { return { item: x, theme: t }; }); })); });
@@ -122,6 +144,28 @@
       show();
       var b = $('.packs [data-key="' + t.key + '"]'), p = b.parentNode; p.scrollLeft = b.offsetLeft - p.offsetLeft - p.clientWidth / 2 + b.clientWidth / 2;
     }
+    // The iPad: 130 points at the left are the panel. New pictures are shown once they are loaded, so nothing flashes.
+    var screen = $('.ipad .screen'), pieces = game.views.large.cards.map(function (c) { var i = document.createElement('i'); i.dataset.n = c[2]; return screen.appendChild(i); }), wanted = '';
+    var left = add(screen, 'span', 'count9'); left.textContent = game.stock;
+    function u(n) { return 'calc(' + n + ' * var(--u))'; }
+    function play(f, b, t) {
+      var cards = new Image(), back = new Image(), key = f.key + '-' + view, now = wanted = key + b.key + t.key + (t.color || '');
+      var draw = function () {
+        if (now !== wanted) return;
+        var v = game.views[view], colors = game.colors[game.tones[(t.color || t.gradient ? 'color.' : '') + t.key]];
+        Object.keys(colors).forEach(function (c) { screen.style.setProperty('--' + c, colors[c]); });
+        table(screen, t); screen.setAttribute('aria-label', 'A game of Klondike on an iPad: ' + f.name + ' cards, back ' + b.name + ', on ' + t.name);
+        pieces.forEach(function (p, i) {
+          var c = v.cards[i], n = c[2];
+          p.style.left = u(c[0] + 130); p.style.top = u(c[1]); p.style.width = u(v.width); p.style.height = u(v.height);
+          if (n < 0) p.style.backgroundImage = 'url("' + back.src + '")';
+          else { p.style.backgroundImage = 'url("' + cards.src + '")'; p.style.backgroundSize = '700% 300%'; p.style.backgroundPosition = (n % 7 * 100 / 6) + '% ' + (Math.floor(n / 7) * 50) + '%'; }
+        });
+        var top = v.cards[v.cards.length - 1]; left.style.left = u(top[0] + 130 + v.width / 2); left.style.top = u(top[1] + v.height * 0.95);
+      };
+      cards.src = dir + 'games/' + key + '.jpg'; back.src = dir + 'backs/' + b.key + '.jpg';
+      Promise.all([cards.decode(), back.decode()]).then(draw, draw);
+    }
     function show() {
       var f = picked('fronts'), b = picked('backs'), t = picked('tables'), felt = $('.felt'), n = theme.fronts.length * theme.backs.length * theme.tables.length;
       $('h1').textContent = theme.name;
@@ -130,6 +174,7 @@
       document.querySelectorAll('.packs button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.key === theme.key); });
       table(felt, t); felt.setAttribute('aria-label', f.name + ' cards with the back ' + b.name + ' on ' + t.name);
       [].forEach.call(felt.children, function (c, i) { if (i) front(c, f.key, i - 1, view); else c.style.backgroundImage = url('backs/' + b.key); });
+      play(f, b, t);
       document.querySelectorAll('#view button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === view); });
       document.querySelectorAll('#mix button').forEach(function (x) { x.setAttribute('aria-pressed', !!x.dataset.v === mix); });
       document.querySelectorAll('.stepper').forEach(function (s) {
