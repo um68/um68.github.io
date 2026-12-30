@@ -43,3 +43,5 @@ commit and push to `main`. GitHub Pages publishes it within a minute or two.
 belong to new versions ...") and the App Store IDs of apps that aren't in the store yet (they get "Soon" and no link).
 - A new app is live: take its line out of `soon`.
 - All new versions are out: set `note` to `''`. Then "From version 4.0, ..." in the texts can become plain "Every game is free" again.
+- The two Christmas puzzle apps are not on the pages until their release (late 2027, owner 2026-12-30). Their pictures stay in `puzzles/`;
+  the section, header boards and icons are in the commit "Christmas apps off the pages": take them back from there. Their privacy policy stays.

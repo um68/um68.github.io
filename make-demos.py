@@ -31,7 +31,7 @@ PAGES = {
   ("scrambler", "Picture Scrambler", PLAY, "Turn and swap the tiles until the picture is right.", "Picture Scrambler", 427028003),
   ("brainteaser", "Slide Puzzle", PLAY, "One gap, and every tile has to slide.", "Slide Puzzle: Brain Teaser", 429102963),
   ("scrambler2", "Picture Scrambler 2", PLAY, "Every tile has its place. Find it.", "Picture Scrambler 2", "PS2"),
-  ("mypictures", "Picture Scrambler 2", "Your own photo as a puzzle", "Make a puzzle of your own photo. Free in all five puzzle apps.", "Picture Scrambler 2", "PS2"),
+  ("mypictures", "Picture Scrambler 2", "Your own photo as a puzzle", "Make a puzzle of your own photo. Free in all my puzzle apps.", "Picture Scrambler 2", "PS2"),
  ]),
  "cardgames": ("Solitaire & Card Games", "solitaire-collection", True, [
   ("klondike", "Klondike", PLAY, "The classic, played to the last card.", "Solitaire Collection: 10 Games", 1032999047),

@@ -5,9 +5,7 @@
   var soon = {
     '6851394803': 'Mancala & Oware',
     '6851395753': 'Viking Chess: Hnefatafl & More',
-    '6851394474': 'Dots & Boxes: Hex & More',
-    '579759530': 'Christmas Puzzle Scrambler',
-    '582445031': 'Christmas Slide Puzzle'
+    '6851394474': 'Dots & Boxes: Hex & More'
   };
   if (note) {
     var p = document.createElement('p');
