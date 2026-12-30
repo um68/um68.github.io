@@ -16,18 +16,18 @@ TURN_PHONE = ("Turning in mid-game", "Turn your iPhone, and the cards use the wh
 PAGES = {
  "boardgames": ("Board Games", "board-game-collection", False, [
   ("checkers", "American Checkers", PLAY, "Jump over the other pieces, one after the other.", "Checkers and Draughts", 400196847),
-  ("morris", "Nine Men's Morris", PLAY, "Three in a row is a mill, and a mill takes a piece.", "9 Men's Morris", 424610463),
+  ("morris", "Nine Men's Morris", PLAY, "Three in a row is a mill, and a mill takes a piece.", "Nine Men's Morris", 424610463),
   ("fourinarow", "Four in a Row", PLAY, "Drop your pieces, block the computer, get four in a row.", "Board Game Collection", 408463633),
   ("yinyang", "Yin and Yang", PLAY, "Close your opponent in, and the whole row turns over.", "Yin and Yang", 406492638),
-  ("mancala", "Mancala", PLAY, "Sow the seeds one by one, and catch the most.", "Mancala & Oware", None),
-  ("tablut", "Tablut", PLAY, "Bring the king to safety, or stop him.", "Viking Chess: Hnefatafl & More", None),
-  ("dots", "Dots and Boxes", PLAY, "Close a box, and you go again.", "Dots & Boxes: Hex & More", None),
+  ("mancala", "Mancala", PLAY, "Sow the seeds one by one, and catch the most.", "Mancala & Oware", 6851394803),
+  ("tablut", "Tablut", PLAY, "Bring the king to safety, or stop him.", "Viking Chess: Hnefatafl & More", 6851395753),
+  ("dots", "Dots and Boxes", PLAY, "Close a box, and you go again.", "Dots & Boxes: Hex & More", 6851394474),
  ]),
  "puzzles": ("Puzzles", "picture-scrambler", False, [
   ("scrambler", "Picture Scrambler", PLAY, "Turn and swap the tiles until the picture is right.", "Picture Scrambler", 427028003),
-  ("brainteaser", "Brain Teaser Extreme", PLAY, "One gap, and every tile has to slide.", "Brain Teaser Extreme", 429102963),
+  ("brainteaser", "Slide Puzzle", PLAY, "One gap, and every tile has to slide.", "Slide Puzzle: Brain Teaser", 429102963),
   ("scrambler2", "Picture Scrambler 2", PLAY, "Every tile has its place. Find it.", "Picture Scrambler 2", "PS2"),
-  ("mypictures", "Picture Scrambler 2", "Your own photo as a puzzle", "Make a puzzle of your own photo. Coming to all five puzzle apps with the next update.", "Picture Scrambler 2", "PS2"),
+  ("mypictures", "Picture Scrambler 2", "Your own photo as a puzzle", "Make a puzzle of your own photo. Free in all five puzzle apps.", "Picture Scrambler 2", "PS2"),
  ]),
  "cardgames": ("Solitaire & Card Games", "solitaire-collection", True, [
   ("klondike", "Klondike", PLAY, "The classic, played to the last card.", "The Solitaire Collection", 1032999047),
@@ -43,10 +43,10 @@ MORE = {
  "puzzles": "This is just a selection. The apps have many more pictures and board sizes to discover.",
  "cardgames": "This is just a selection. The apps have many more solitaire games and variations to discover.",
 }
-ICONS = {"Checkers and Draughts": "checkers-and-draughts", "9 Men's Morris": "nine-mens-morris", "Board Game Collection": "board-game-collection",
+ICONS = {"Checkers and Draughts": "checkers-and-draughts", "Nine Men's Morris": "nine-mens-morris", "Board Game Collection": "board-game-collection",
          "Yin and Yang": "yin-and-yang", "Mancala & Oware": "mancala", "Viking Chess: Hnefatafl & More": "viking-chess",
          "Dots & Boxes: Hex & More": "dots-and-boxes", "Picture Scrambler": "picture-scrambler", "Picture Scrambler 2": "picture-scrambler-2",
-         "Brain Teaser Extreme": "brain-teaser-extreme", "The Solitaire Collection": "solitaire-collection",
+         "Slide Puzzle: Brain Teaser": "brain-teaser-extreme", "The Solitaire Collection": "solitaire-collection",
          "The Spider Solitaire Game": "spider-solitaire", "The Yukon Solitaire Game": "yukon-solitaire"}
 SCRIPT = """<script>
   /* The side panel chooses the game, the tabs the device. The video plays by itself (without sound), unless the visitor wants less motion. */
@@ -109,7 +109,7 @@ def items(group, demos, turns, up=""):
             for kind in ("mp4", "jpg"):
                 assert os.path.exists(f"{group}/video/{key}-{d}.{kind}"), f"missing: {group}/video/{key}-{d}.{kind}"
         if store == "PS2":   # the id as the app list has it
-            store = re.search(r'app/id(\d+)"(?:(?!</a>).)*<h3>Picture Scrambler 2</h3>', index, re.S).group(1)
+            store = re.search(r'app/id(\d+)"(?:(?!</a>).)*<h3>Picture Scrambler 2: Tile Swap</h3>', index, re.S).group(1)
         data = ""
         for d in DEVICES:
             special = UNFOLD if d == "duo" else TURN_IPAD if d == "ipad" else TURN_PHONE if turns else (PLAY, text)
