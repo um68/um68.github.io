@@ -12,6 +12,10 @@ PLAY = "Game play"
 UNFOLD = ("Unfolding in mid-game", "Open your iPhone, and the game goes on right where you were.")
 TURN_IPAD = ("Turning in mid-game", "Turn your iPad, and the game turns with it.")
 TURN_PHONE = ("Turning in mid-game", "Turn your iPhone, and the cards use the whole width.")
+# Mancala's board is wide: on an iPad it lies on its side, on an upright iPhone the board is turned (owner, 2026-12-30)
+OWN = {("mancala", "ipad"): (PLAY, "On its side, the iPad is filled by the board."),
+       ("mancala", "pro"): ("Turning the board", "One tap turns the board, and it fills the screen."),
+       ("mancala", "mini"): ("Turning the board", "One tap turns the board, and it fills the screen.")}
 # group: page title, icon, turns on iPhones too, [(key, game, feature, text, app, App Store id or None = coming soon)]
 PAGES = {
  "boardgames": ("Board Games", "board-game-collection", False, [
@@ -114,6 +118,7 @@ def items(group, demos, turns, up=""):
         for d in DEVICES:
             special = UNFOLD if d == "duo" else TURN_IPAD if d == "ipad" else TURN_PHONE if turns else (PLAY, text)
             if feature != PLAY: special = (feature, text)
+            special = OWN.get((key, d), special)
             data += f' data-{d}="{e(special[0])}" data-{d}-text="{e(special[1])}"'
             if d == "duo": first = special
         get = (f'<a class="get" href="{STORE}{store}" aria-label="{e(app)} on the App Store">View</a>' if store
@@ -126,6 +131,14 @@ def items(group, demos, turns, up=""):
         <span><b>{e(game, False)}</b><small>{first[0]}</small></span><template>{about}</template></a></li>
 '''))
     return out
+
+def others(path):
+    """Links to the demos of the other groups, at the end of the side panel. (demos.html has all games.)"""
+    if "/" not in path: return ""
+    links = [(f"../{g}/demos.html", p[0], f"../{g}/icons/{p[1]}.png") for g, p in PAGES.items() if not path.startswith(g + "/")]
+    return ('    <h3>More demos</h3>\n    <ul class="more-demos">\n'
+            + "".join(f'      <li><a href="{u}"><img src="{i}" alt="" width="34" height="34">{e(t)}</a></li>\n' for u, t, i in links)
+            + '      <li><a href="../demos.html"><span class="all" aria-hidden="true">▶</span>All demos</a></li>\n    </ul>\n')
 
 def page(path, title, back, icon, groups):
     """groups: [(heading or None, items)]"""
@@ -166,7 +179,7 @@ def page(path, title, back, icon, groups):
     <a class="back" href="./">{e(back)}</a>
     <h2>Demos</h2>
     <p class="more">{MORE[path.split("/")[0]]} <a href="./">See all apps</a></p>
-{lists}  </nav>
+{lists}{others(path)}  </nav>
 </div>
 {SCRIPT}
 {footer}''')

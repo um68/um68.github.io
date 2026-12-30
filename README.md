@@ -10,18 +10,22 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
   `make-demos.py` from its list; the videos (drawn iPhone, iPad, folding iPhone Duo) by `foldvideo.swift` and
   `foldrec.sh` (`AppStore/_tools` in the ios-boardgames repo).
 - `boardgames/` – Board Games: `index.html` (store-style app list, App Store links), `privacy.html` (privacy policy
-  for these four apps; keep the URL, it is in App Store Connect and AdMob), `icons/` (180 px app icons), `img/`
+  for these apps; keep the URL, it is in App Store Connect and AdMob), `icons/` (180 px app icons), `img/`
   (map texture, app tiles)
 - `puzzles/` – Puzzles, same structure (own page since 2026-12-24, before that part of `boardgames/`): `privacy.html`
   is the policy for these five apps. Until their 3.1 is live, their store pages still link to `boardgames/privacy.html`:
   the notice "Looking for a puzzle game?" there is for them (remove it when all five have
   the new URL, BG-145)
 - The two policies have the same text except for the list of games: **change both**
-- The tiles and `hero-1200.jpg` of both are made by `AppStore/_tools/web.sh` in the ios-boardgames repo; `img/screens/`
-  are real app screens
+- The tiles and `hero-1200.jpg` of both are made by `AppStore/_tools/web.sh` in the ios-boardgames repo; `img/boards/`
+  are the boards and puzzles moving in the header (`boards_web.sh` there: cut out, no device around them; owner, 2026-12-30)
 - `cardgames/` – Solitaire & Card Games, same structure: `index.html`, `privacy.html` (policy for these eleven
   apps from version 2.0), `icons/`, `img/`. The tiles and `hero-1200.jpg` are made by
-  `AppStore/_tools/web.sh` in the ios-cardgames repo; `img/screens/` are real app screens. Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
+  `AppStore/_tools/web.sh` in the ios-cardgames repo; `img/screens/` are real app screens, `<device>-<game>.jpg`, for the
+  header, which draws each device around them (`.dev` in `site.css`: iPhone and iPad upright and sideways, iPhone Duo closed and folding).
+  Pictures and videos of the card games: one light look each, no dark themes, never several themes in one (owner, 2026-12-30). Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
+- `cardgames/themes.html#<theme>` – the theme picker of the apps to try out; everything in it comes from `img/looks/looks.json` and the
+  pictures there (made from the app's own cards, `AppStore/_tools` in the ios-cardgames repo). A new theme: new pictures and an entry there, and a tile in `index.html`
 - `appanalytics/` – App Analytics (repo ios-appanalytics, not in the App Store): only `privacy.html`, needed for its Google sign-in
   (keep the URL, it is in the Google Cloud project's consent screen). On purpose not linked from the main page
 - `app-ads.txt` – Google AdMob authorized sellers file (must stay at the site root)
