@@ -36,3 +36,10 @@ no browser shows a new page with its saved old stylesheet).
 
 To change something: edit the file, update the "Last updated" date in the privacy policy you changed,
 commit and push to `main`. GitHub Pages publishes it within a minute or two.
+
+## Apps that aren't released yet
+
+`releases.js` holds everything about that, for all pages: the note at the top ("Some pictures, videos and features on this page
+belong to new versions ...") and the App Store IDs of apps that aren't in the store yet (they get "Soon" and no link).
+- A new app is live: take its line out of `soon`.
+- All new versions are out: set `note` to `''`. Then "From version 4.0, ..." in the texts can become plain "Every game is free" again.

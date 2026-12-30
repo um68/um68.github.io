@@ -196,6 +196,9 @@ a.row:hover { background: var(--pill); }
 a.row .label { color: var(--text); }
 a.row::after { content: "›"; color: var(--secondary); opacity: 0.6; font-size: 22px; line-height: 1; }
 .row .detail { color: var(--secondary); font-size: 15px; }
+/* Put in by releases.js while new versions are waiting to be released */
+.release-note { margin: 22px auto 0; padding: 11px 18px; max-width: 640px; border-radius: 14px; background: var(--pill); color: var(--text); font-size: 14px; line-height: 1.4; text-align: center; }
+.player .release-note { margin-top: 14px; } .intro + script + .release-note, .intro + .release-note { margin-bottom: 20px; }
 .footnote { color: var(--secondary); font-size: 13px; margin: 6px 16px 0; }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
 .two-col h3 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; color: var(--secondary); margin: 0 16px 6px; }

@@ -174,6 +174,7 @@ def page(path, title, back, icon, groups):
     <h1 aria-live="polite">{name}</h1>
     <video src="{video}.mp4" poster="{video}.jpg" width="960" height="720" muted playsinline controls preload="metadata" aria-label="{name}"></video>
     <div class="about">{text}</div>
+    <script src="{root}releases.js"></script>
   </main>
   <nav class="side" aria-label="Choose a demo">
     <a class="back" href="./">{e(back)}</a>
