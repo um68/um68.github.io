@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found – Apps by Uwe Meier</title>
+<script>
+// Everything of before 2026-12-31 (pictures and videos too) is in /ios/ now; and /iOS/ is another address than /ios/.
+(function () {
+  var p = location.pathname, to = p.replace(/^\/ios(?=\/|$)/i, '/ios');
+  if (/^\/(boardgames|puzzles|cardgames|support|img)\//.test(p)) to = '/ios' + p;
+  if (to !== p) location.replace(to + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="/ios/site.css">
+</head>
+<body>
+<main style="max-width:34rem;margin:20vh auto;padding:0 1.5rem;text-align:center">
+<h1>This page doesn’t exist</h1>
+<p><a href="/ios/">All my apps</a> · <a href="/ios/support/">Support</a></p>
+</main>
+</body>
+</html>

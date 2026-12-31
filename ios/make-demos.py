@@ -161,7 +161,7 @@ def page(path, title, back, icon, groups):
 <meta name="description" content="Demo videos of my {e(title[0].lower() + title[1:])} on iPhone and iPad.">
 <meta property="og:title" content="Demos: {e(title)}">
 <meta property="og:description" content="Demo videos on iPhone and iPad.">
-<meta property="og:image" content="https://apps.meier-clan.net/{share}.jpg">
+<meta property="og:image" content="https://apps.meier-clan.net/ios/{share}.jpg">
 <link rel="apple-touch-icon" href="{icon}">
 <link rel="icon" href="{icon}">
 <link rel="stylesheet" href="{root}{css}">

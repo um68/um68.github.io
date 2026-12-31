@@ -3,6 +3,18 @@
 Developer website for the apps by Uwe Meier, served by GitHub Pages at https://apps.meier-clan.net
 (custom domain since 2026-12-21, `CNAME` file; https://um68.github.io/... redirects there).
 
+**All pages for iPhone, iPad and Mac are in `ios/`** (moved there 2026-12-31, to make room for `android/`). Always write `/ios/` in small letters.
+At the top level are only:
+
+- `index.html` – sends visitors on to `ios/`; becomes the page to choose iOS or Android once there is an Android app
+- `forwards.txt`, `make-forwards.py` – **the old addresses** (`boardgames/`, `puzzles/`, `cardgames/`, `support/`, `demos.html`): small pages that send visitors on to `ios/`, and
+  full copies of the three privacy policies. Never remove one: app versions in the store link to them. **Never edit the pages there**, only those in `ios/`, then run `ios/stamp-css.sh` or `make-forwards.py`
+- `hooks/pre-commit` – refuses a commit while the copies don't match. Once per clone: `git config core.hooksPath hooks`
+- `404.html` – sends old picture and video addresses and `/iOS/` to the right place
+- `appanalytics/` and `app-ads.txt` stay here (below)
+
+In `ios/`:
+
 - `index.html` – developer/support page (App Store "Developer Website" / Marketing URL)
 - `site.css` – the one stylesheet of all pages (App Store look; privacy policies as an iOS sheet)
 - `img/` – main page art: wood texture
@@ -10,7 +22,7 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
   `make-demos.py` from its list; the videos (drawn iPhone, iPad, folding iPhone Duo) by `foldvideo.swift` and
   `foldrec.sh` (`AppStore/_tools` in the ios-boardgames repo).
 - `boardgames/` – Board Games: `index.html` (store-style app list, App Store links), `privacy.html` (privacy policy
-  for these apps; keep the URL, it is in App Store Connect and AdMob), `icons/` (180 px app icons), `img/`
+  for these apps; the URL is in App Store Connect and AdMob), `icons/` (180 px app icons), `img/`
   (map texture, app tiles)
 - `puzzles/` – Puzzles, same structure (own page since 2026-12-24, before that part of `boardgames/`): `privacy.html`
   is the policy for these five apps. Until their 3.1 is live, their store pages still link to `boardgames/privacy.html`:
@@ -29,13 +41,16 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
   pictures there, the game on the iPad below it from `img/looks/games/` (its cards in every front, and `game.json`, the app's own layout and panel colors) (made from the app's own cards, `AppStore/_tools` in the ios-cardgames repo). A new theme: new pictures and an entry there, and a tile in `index.html`
 - `support/` – help and questions for all apps: a list of apps and topics, each with its own page. **Never edit the `.html` files or `search.js` there**, they are made by
   `make-support.py` from `support/_src/*.md` (each question is written once and appears on every page it fits: `for:`/`not:` say which apps, `since:` the version it needs).
-  After a change: `python3 make-support.py && ./stamp-css.sh`. An id (`@ id:`) never changes once published, links to answers use it. A new app: one line in `APPS`.
+  After a change: in `ios/`, `python3 make-support.py && ./stamp-css.sh`. An id (`@ id:`) never changes once published, links to answers use it. A new app: one line in `APPS`.
   Version 4.0 / 3.0 is out: add it to `RELEASED` in the script, the "From 4.0" marks go away
+
+At the top level:
+
 - `appanalytics/` – App Analytics (repo ios-appanalytics, not in the App Store): only `privacy.html`, needed for its Google sign-in
   (keep the URL, it is in the Google Cloud project's consent screen). On purpose not linked from the main page
 - `app-ads.txt` – Google AdMob authorized sellers file (must stay at the site root)
 
-**Changed `site.css`? Run `./stamp-css.sh`** before committing (new version in the stylesheet link of every page, so
+**Changed `site.css`? Run `ios/stamp-css.sh`** before committing (new version in the stylesheet link of every page, so
 no browser shows a new page with its saved old stylesheet).
 
 To change something: edit the file, update the "Last updated" date in the privacy policy you changed,
