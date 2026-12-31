@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "python3",
+      "runtimeArgs": ["-c", "import http.server as h; S = h.ThreadingHTTPServer; S.request_queue_size = 128; S(('127.0.0.1', 8068), h.SimpleHTTPRequestHandler).serve_forever()"], "port": 8068 }
+  ]
+}

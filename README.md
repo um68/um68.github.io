@@ -27,6 +27,10 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
   Pictures and videos of the card games: one light look each, no dark themes, never several themes in one (owner, 2026-12-30). Klondike, Free Cell and Mrs. Mop show "Soon" until they are back on sale
 - `cardgames/themes.html#<theme>` – the theme picker of the apps to try out; everything in it comes from `img/looks/looks.json` and the
   pictures there, the game on the iPad below it from `img/looks/games/` (its cards in every front, and `game.json`, the app's own layout and panel colors) (made from the app's own cards, `AppStore/_tools` in the ios-cardgames repo). A new theme: new pictures and an entry there, and a tile in `index.html`
+- `support/` – help and questions for all apps: a list of apps and topics, each with its own page. **Never edit the `.html` files or `search.js` there**, they are made by
+  `make-support.py` from `support/_src/*.md` (each question is written once and appears on every page it fits: `for:`/`not:` say which apps, `since:` the version it needs).
+  After a change: `python3 make-support.py && ./stamp-css.sh`. An id (`@ id:`) never changes once published, links to answers use it. A new app: one line in `APPS`.
+  Version 4.0 / 3.0 is out: add it to `RELEASED` in the script, the "From 4.0" marks go away
 - `appanalytics/` – App Analytics (repo ios-appanalytics, not in the App Store): only `privacy.html`, needed for its Google sign-in
   (keep the URL, it is in the Google Cloud project's consent screen). On purpose not linked from the main page
 - `app-ads.txt` – Google AdMob authorized sellers file (must stay at the site root)
