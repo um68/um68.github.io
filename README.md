@@ -19,6 +19,7 @@ At the top level are only:
 In `ios/`:
 
 **No two tiles on one page with the same background** (owner, 2027-01-01): board games on teal felt, puzzles on wood, card games on the map.
+The app tiles on the Board Games and Puzzles pages lie on felt in the color of the app's icon (`ICONCOLOR` in `web.sh`, owner, 2027-01-01).
 
 - `index.html` – developer/support page (App Store "Developer Website" / Marketing URL)
 - `site.css` – the one stylesheet of all pages (App Store look; privacy policies as an iOS sheet)
