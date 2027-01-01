@@ -44,6 +44,13 @@ In `ios/`:
   After a change: in `ios/`, `python3 make-support.py && ./stamp-css.sh`. An id (`@ id:`) never changes once published, links to answers use it. A new app: one line in `APPS`.
   Version 4.0 / 3.0 is out: add it to `RELEASED` in the script, the "From 4.0" marks go away
 
+In `android/` (since 2027-01-01; not linked from the iOS pages until the first Android app is in Google Play):
+
+- `index.html` – the three Android apps (Board Games, Puzzles, Solitaire), all "Soon". An app is live: its "Soon" becomes a link to Google Play; all are: the note away
+- `privacy.html` – one privacy policy for all three, `terms.html` – the terms of service Google asks a trader for. The policy is **not a copy** of the iOS ones: Android has no tracking prompt, so the
+  advertising ID is used unless the player deletes it. It has to fit `AndroidServicesKit` and Google's Data safety answers; a new service (e.g. Google Play Games) goes in before the app that uses it
+- `support/index.html` – help, one page written by hand (not made by `make-support.py`); `icons/` – the apps' icons. Pictures and `site.css` come from `ios/`
+
 At the top level:
 
 - `appanalytics/` – App Analytics (repo ios-appanalytics, not in the App Store): only `privacy.html`, needed for its Google sign-in
