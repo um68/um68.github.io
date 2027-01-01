@@ -6,7 +6,6 @@ cardgames/index.html
 cardgames/privacy.html
 cardgames/themes.html
 demos.html
-index.html
 puzzles/demos.html
 puzzles/index.html
 puzzles/privacy.html

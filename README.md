@@ -6,14 +6,19 @@ Developer website for the apps by Uwe Meier, served by GitHub Pages at https://a
 **All pages for iPhone, iPad and Mac are in `ios/`** (moved there 2026-12-31, to make room for `android/`). Always write `/ios/` in small letters.
 At the top level are only:
 
-- `index.html` – sends visitors on to `ios/`; becomes the page to choose iOS or Android once there is an Android app
+- `index.html` – the start page (since 2027-01-01): choose iPhone, iPad & Mac or Android, and help for both. Written by hand, no forward any more; old links with `#...` still go to `ios/`.
+  The iOS pages don't link to it: the App Store's Marketing URL is `/ios/`, and Apple doesn't want other platforms named there. An Android app is live: "Coming soon" goes
 - `forwards.txt`, `make-forwards.py` – **the old addresses** (`boardgames/`, `puzzles/`, `cardgames/`, `support/`, `demos.html`): small pages that send visitors on to `ios/`, and
   full copies of the three privacy policies. Never remove one: app versions in the store link to them. **Never edit the pages there**, only those in `ios/`, then run `ios/stamp-css.sh` or `make-forwards.py`
 - `hooks/pre-commit` – refuses a commit while the copies don't match. Once per clone: `git config core.hooksPath hooks`
 - `404.html` – sends old picture and video addresses and `/iOS/` to the right place
 - `appanalytics/` and `app-ads.txt` stay here (below)
 
+- `img/` – the start page's two tiles: a board game, a puzzle and cards together on felt (owner, 2027-01-01: not the world map again). Made by `AppStore/_tools/start_web.sh` in the ios-boardgames repo
+
 In `ios/`:
+
+**No two tiles on one page with the same background** (owner, 2027-01-01): board games on teal felt, puzzles on wood, card games on the map.
 
 - `index.html` – developer/support page (App Store "Developer Website" / Marketing URL)
 - `site.css` – the one stylesheet of all pages (App Store look; privacy policies as an iOS sheet)
